@@ -7,8 +7,10 @@
 :root{--brand:#7a1f00;--accent:#d9480f;--bg:#fff8f0;--ink:#2b2118;--mut:#7a6a5c;--card:#fff}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
 header{background:linear-gradient(135deg,#7a1f00,#d9480f);color:#fff;text-align:center;padding:26px 16px 20px}
+.store{display:block;max-width:420px;margin:16px auto 0;background:#ffb703;color:#2b2118;text-decoration:none;font-weight:800;font-size:18px;border-radius:14px;padding:15px 18px;box-shadow:0 4px 12px rgba(0,0,0,.25)}.store:active{background:#fb8500}
 .logo{display:inline-block;background:#fff;color:var(--brand);font-weight:800;letter-spacing:2px;border-radius:10px;padding:6px 14px;font-size:22px}
 .logo+.logo{margin-left:6px;color:var(--accent)}header h1{font-size:19px;margin:12px 0 4px}header p{margin:0;opacity:.9;font-size:14px}
+.store{display:block;max-width:420px;margin:14px auto 0;background:#fff;color:var(--brand);text-decoration:none;font-weight:800;font-size:18px;border-radius:12px;padding:14px 18px;box-shadow:0 4px 12px rgba(0,0,0,.25)}.store:active{background:#ffe8d6}.store small{display:block;font-weight:500;font-size:12px;color:var(--mut);margin-top:2px}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 12px 6px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
 #q{width:100%;padding:12px 14px;border:1px solid #e3d3c3;border-radius:12px;font-size:16px;background:#fff}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
@@ -34,7 +36,7 @@ h2 small{color:var(--mut);font-weight:400;font-size:13px}
 #empty{display:none;text-align:center;color:var(--mut);padding:40px 0}footer{text-align:center;color:var(--mut);font-size:12px;padding:20px 16px 40px}
 a:focus-visible,.chip:focus-visible,#q:focus-visible{outline:3px solid #fbbf24}
 </style></head><body>
-<header><span class="logo">ARTO</span><span class="logo">ApLiQ</span><h1>Smart home &amp; kitchen finds</h1><p>Tap any product to buy on Amazon.in</p></header>
+<header><span class="logo">ARTO</span><span class="logo">ApLiQ</span><h1>Smart home &amp; kitchen finds</h1><p>Tap any product to buy on Amazon.in</p><a class="store" href="https://www.amazon.in/stores/ARTO/page/F198BF9D-498E-4605-9112-FF013A40096C" target="_blank" rel="noopener">🛍️ Shop our Amazon Store<small>See all ARTO &amp; ApLiQ products on Amazon.in</small></a></header>
 <div class="bar"><input id="q" type="search" placeholder="Search products (e.g. egg, bottle, storage)" aria-label="Search products" autocomplete="off"><div class="chips" id="chips"></div></div>
 <main>
 <section id="latestsec"><h2>📌 Latest Reel <small>as seen on Instagram</small></h2><div id="latestrow"></div></section>
