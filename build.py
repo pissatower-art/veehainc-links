@@ -9,6 +9,15 @@ days=int(args[args.index('--days')+1]) if '--days' in args else 7
 if os.path.exists(posted_path): shutil.copy(posted_path,os.path.join(here,'posted.csv'))
 posted_path=os.path.join(here,'posted.csv')
 prods=json.load(open(os.path.join(here,'products.json')))
+# hidden.json: ASINs kept in products.json but left off the page (removed, blocked or unavailable on Amazon.in).
+# To show one again, delete its entry from hidden.json and rebuild.
+_hidden_path=os.path.join(here,'hidden.json')
+hidden=set()
+if os.path.exists(_hidden_path):
+    _h=json.load(open(_hidden_path))
+    _h=_h.get('hidden',_h) if isinstance(_h,dict) else _h
+    hidden={str(k).strip().upper() for k in (_h.keys() if isinstance(_h,dict) else _h)}
+prods=[p for p in prods if p['asin'].strip().upper() not in hidden]
 CATS=[ # (name, emoji, keywords) matched against the product-name part of the title, first match wins
 ('Home Security & Garden','🌿',['mosquito','bird feeder','bug zapper','irrigation','planter','flower pot','garden','solar','door bottom','sealing strip','self-watering']),
 ('Drinkware & Lunch','🥤',['water bottle','bottle set','lunch box','mug','sipper','tumbler','kettle','square water bottles','water bottles']),
@@ -52,7 +61,13 @@ if os.path.exists(posted_path):
         d=(r.get('date_posted') or '').strip()
         if not a: continue
         posted[a]=d
-        # Last row by date; later rows on the same date win (file is chronological).
+# Latest Reel = newest posted row whose product is on the page (hidden products are skipped).
+if os.path.exists(posted_path):
+    _visible={p['asin'] for p in prods}
+    for r in csv.DictReader(open(posted_path)):
+        a=(r.get('asin') or '').strip()
+        d=(r.get('date_posted') or '').strip()
+        if not a or a not in _visible: continue
         if d and (latest_date is None or d>=latest_date):
             latest_date=d
             latest=a
